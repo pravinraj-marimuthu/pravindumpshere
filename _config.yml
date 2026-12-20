@@ -1,0 +1,4 @@
+# GitHub Pages (Jekyll). Lets stats/ and diet/ pages include the root index.html.
+# Keep "{{" and "{%" out of index.html: Jekyll would read them as template code.
+includes_dir: .
+exclude: [README.md]

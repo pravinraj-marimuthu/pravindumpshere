@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Uncomplicating Fitness</title>
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="/pravindumpshere/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/pravindumpshere/apple-touch-icon.png">
 <meta name="description" content="Free, simple tools to find your calories and body fat. No login, no app.">
 <meta property="og:title" content="Uncomplicating Fitness">
 <meta property="og:description" content="Find your maintenance calories, fat loss and lean bulk range, and body fat % in 1 minute.">
@@ -312,14 +312,23 @@ function load() {
   } catch (e) {}
 }
 
-/* tabs (more tabs get added here later) */
-document.querySelectorAll('[role="tab"]').forEach(tab => tab.addEventListener("click", () => {
+/* tabs. Each tab has its own clean link: /pravindumpshere/stats/, /diet/ ...
+   (those folders hold a 3-line Jekyll page that includes this file; old #diet links still work) */
+const ROOT = location.pathname.replace(/[^/]*$/, "").replace(/(stats|diet|workout)\/$/, "");
+function showTab(tab) {
   document.querySelectorAll('[role="tab"]').forEach(t => {
     const on = t === tab;
     t.setAttribute("aria-selected", on);
     $(t.getAttribute("aria-controls")).hidden = !on;
   });
+}
+document.querySelectorAll('[role="tab"]').forEach(tab => tab.addEventListener("click", () => {
+  showTab(tab);
+  try { history.replaceState(null, "", ROOT + tab.id.slice(4) + "/"); } catch (e) {}
 }));
+const want = location.pathname.slice(ROOT.length).replace(/\/.*$/, "") || location.hash.slice(1);
+const start = want && document.querySelector('[role="tab"]#tab-' + want.replace(/[^a-z]/g, ""));
+if (start) showTab(start);
 
 load();
 document.querySelectorAll("input, select").forEach(el => el.addEventListener("input", update));
