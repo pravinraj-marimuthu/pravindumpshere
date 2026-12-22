@@ -40,8 +40,6 @@
     flex: none; border: 1px solid var(--line); background: var(--card); color: var(--text);
     padding: 9px 16px; border-radius: 999px; font: inherit; font-weight: 600; cursor: pointer;
   }
-  nav button.soon { opacity: .55; cursor: not-allowed; }
-  nav button.soon span { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; margin-left: 4px; padding: 2px 6px; border-radius: 999px; background: var(--field); color: var(--muted); }
   nav button[aria-selected="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; margin-bottom: 14px; }
@@ -81,6 +79,23 @@
   summary { cursor: pointer; font-weight: 600; color: var(--text); }
   details ul { padding-left: 18px; margin: 8px 0 0; }
 
+  .optional { font-weight: 400; color: var(--muted); }
+  textarea {
+    width: 100%; min-height: 280px; resize: vertical; color: var(--text); background: var(--field);
+    border: 1px solid var(--line); border-radius: 10px; padding: 12px;
+    font: 14px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  .btn {
+    width: 100%; margin-top: 12px; border: 0; border-radius: 12px; padding: 14px; cursor: pointer;
+    background: var(--accent); color: var(--accent-ink); font: inherit; font-weight: 800; font-size: 17px;
+  }
+  .btn:disabled { opacity: .5; cursor: not-allowed; }
+  .ai { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+  .ai a {
+    text-align: center; padding: 10px 4px; border: 1px solid var(--line); border-radius: 10px;
+    background: var(--field); color: var(--text); text-decoration: none; font-weight: 600; font-size: 15px;
+  }
+  .steps { margin: 0 0 4px; padding-left: 20px; color: var(--muted); font-size: 14px; }
   .disclaimer { font-size: 13px; color: var(--muted); }
   footer { text-align: center; color: var(--muted); font-size: 14px; margin-top: 24px; }
   footer a { color: var(--text); font-weight: 600; }
@@ -96,7 +111,7 @@
 
   <nav role="tablist" aria-label="Tools">
     <button role="tab" id="tab-stats" aria-controls="panel-stats" aria-selected="true">Body Stats</button>
-    <button type="button" class="soon" disabled title="Coming soon">Diet Plan <span>Coming soon</span></button>
+    <button role="tab" id="tab-diet" aria-controls="panel-diet" aria-selected="false">Diet Plan</button>
   </nav>
 
   <main>
@@ -217,6 +232,125 @@
 
       <p class="disclaimer">These are estimates for healthy adults, not medical advice. If you are pregnant, under 18 or have a medical condition, check with a doctor first.</p>
     </section>
+
+    <section id="panel-diet" role="tabpanel" aria-labelledby="tab-diet" hidden>
+
+      <div class="card">
+        <h2>Build your fixed diet once</h2>
+        <p class="hint">Set it up on day 1, then repeat it every day. No daily calorie counting.</p>
+        <ol class="steps">
+          <li>Tap your choices below.</li>
+          <li>Copy the prompt.</li>
+          <li>Paste it into ChatGPT, Gemini or Claude.</li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <div class="grid">
+          <div class="full">
+            <label>Goal</label>
+            <div class="seg" role="radiogroup" aria-label="Goal">
+              <input type="radio" name="goal" id="goal-cut" value="cut" checked><label for="goal-cut">Fat loss</label>
+              <input type="radio" name="goal" id="goal-keep" value="keep"><label for="goal-keep">Maintain</label>
+              <input type="radio" name="goal" id="goal-bulk" value="bulk"><label for="goal-bulk">Lean bulk</label>
+            </div>
+          </div>
+          <div class="full">
+            <label for="kcal">Calories per day</label>
+            <div class="unit"><input id="kcal" type="number" inputmode="numeric" min="1000" max="5000" step="10" placeholder="1800"><em>kcal</em></div>
+            <div class="hint" style="margin:6px 0 0">Find your number in the Body Stats tab, then type it here.</div>
+          </div>
+          <div class="full">
+            <label for="dweight">Your weight</label>
+            <div class="unit"><input id="dweight" type="number" inputmode="decimal" min="30" max="250" step="0.1" placeholder="65"><em>kg</em></div>
+            <div class="hint" style="margin:6px 0 0">Used to set your daily protein.</div>
+          </div>
+          <div class="full">
+            <label>Food type</label>
+            <div class="seg" role="radiogroup" aria-label="Food type">
+              <input type="radio" name="food" id="food-veg" value="veg"><label for="food-veg">Veg</label>
+              <input type="radio" name="food" id="food-egg" value="egg"><label for="food-egg">Veg + eggs</label>
+              <input type="radio" name="food" id="food-non" value="non" checked><label for="food-non">Non-veg</label>
+            </div>
+          </div>
+          <div class="full">
+            <label>Meals per day</label>
+            <div class="seg" role="radiogroup" aria-label="Meals per day">
+              <input type="radio" name="meals" id="meals-2" value="2"><label for="meals-2">2</label>
+              <input type="radio" name="meals" id="meals-3" value="3" checked><label for="meals-3">3</label>
+              <input type="radio" name="meals" id="meals-4" value="4"><label for="meals-4">4</label>
+              <input type="radio" name="meals" id="meals-5" value="5"><label for="meals-5">5</label>
+            </div>
+          </div>
+          <div class="full">
+            <label for="cuisine">Food style</label>
+            <select id="cuisine">
+              <option value="simple South Indian home food">South Indian</option>
+              <option value="simple North Indian home food">North Indian</option>
+              <option value="simple Indian home food (any region)" selected>Indian (any)</option>
+              <option value="simple everyday home food">Any</option>
+            </select>
+          </div>
+          <div class="full">
+            <label>Cooking oil for the whole day</label>
+            <div class="seg" role="radiogroup" aria-label="Cooking oil per day">
+              <input type="radio" name="oil" id="oil-2" value="2"><label for="oil-2">2 tsp</label>
+              <input type="radio" name="oil" id="oil-3" value="3" checked><label for="oil-3">3 tsp</label>
+              <input type="radio" name="oil" id="oil-4" value="4"><label for="oil-4">4 tsp</label>
+            </div>
+            <div class="hint" style="margin:6px 0 0">Level teaspoons. 1 tsp of oil is about 40 kcal, so extra spoons add up fast.</div>
+          </div>
+          <div class="full">
+            <label>When do you work out?</label>
+            <div class="seg" role="radiogroup" aria-label="Workout time">
+              <input type="radio" name="train" id="train-am" value="am"><label for="train-am">Morning</label>
+              <input type="radio" name="train" id="train-pm" value="pm" checked><label for="train-pm">Evening</label>
+              <input type="radio" name="train" id="train-no" value="no"><label for="train-no">Not yet</label>
+            </div>
+          </div>
+          <div class="full">
+            <label>Budget</label>
+            <div class="seg" role="radiogroup" aria-label="Budget">
+              <input type="radio" name="budget" id="budget-low" value="low" checked><label for="budget-low">Low</label>
+              <input type="radio" name="budget" id="budget-mid" value="mid"><label for="budget-mid">Medium</label>
+              <input type="radio" name="budget" id="budget-any" value="any"><label for="budget-any">Any</label>
+            </div>
+          </div>
+          <div class="full">
+            <label for="like">Foods you want in it <span class="optional">(optional)</span></label>
+            <input id="like" type="text" maxlength="160" placeholder="e.g. rice, curd, chicken, oats">
+          </div>
+          <div class="full">
+            <label for="avoid">Foods to avoid or allergies <span class="optional">(optional)</span></label>
+            <input id="avoid" type="text" maxlength="160" placeholder="e.g. peanuts, mushrooms">
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Your prompt</h2>
+        <p class="hint">It updates as you tap. Copy it, then open any AI below and paste.</p>
+        <textarea id="prompt" readonly aria-label="Your diet plan prompt"></textarea>
+        <button class="btn" id="copy" type="button">Copy prompt</button>
+        <div class="ai">
+          <a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a>
+          <a href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a>
+          <a href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a>
+        </div>
+        <details>
+          <summary>Tips to make it work</summary>
+          <ul>
+            <li>Pin or save that AI chat. Use the same chat later for swaps, eating out and travel days.</li>
+            <li>Weigh your food for the first week. After that, you will know the portions by eye.</li>
+            <li>Measure oil with a real teaspoon, levelled. This is where most hidden calories come from.</li>
+            <li>Had a cheat meal? Go back to the plan at the next meal. Do not starve or skip meals.</li>
+            <li>AI numbers are estimates. Check your weekly average weight and adjust by 100 to 150 kcal.</li>
+          </ul>
+        </details>
+      </div>
+
+      <p class="disclaimer">This builds a prompt for a general healthy-eating plan, not medical advice. If you have diabetes, kidney problems, are pregnant or have any medical condition, check with a doctor first.</p>
+    </section>
   </main>
 
   <footer>
@@ -250,9 +384,11 @@ const fmt = x => x.toLocaleString("en-IN");
 
 /* ---- page ---- */
 const $ = id => document.getElementById(id);
-const FIELDS = ["age", "weight", "height", "activity", "neck", "waist", "hip"];
+const FIELDS = ["age", "weight", "height", "activity", "neck", "waist", "hip", "kcal", "dweight", "cuisine", "like", "avoid"];
+const RADIOS = ["sex", "goal", "food", "meals", "oil", "train", "budget"];
 const num = id => { const v = parseFloat($(id).value); return isFinite(v) ? v : NaN; };
-const sex = () => document.querySelector('input[name="sex"]:checked').value;
+const pick = name => document.querySelector(`input[name="${name}"]:checked`).value;
+const sex = () => pick("sex");
 
 function update() {
   const s = sex(), age = num("age"), kg = num("weight"), cm = num("height"), act = num("activity");
@@ -295,11 +431,78 @@ function update() {
   save();
 }
 
+/* ---- Diet Plan tab ---- */
+const GOAL = { cut: "fat loss", keep: "maintain my weight", bulk: "lean bulk (build muscle with little fat gain)" };
+const FOOD = { veg: "vegetarian (no eggs, no meat, no fish)", egg: "vegetarian plus eggs (no meat, no fish)", non: "non-vegetarian (eggs, chicken and fish are fine)" };
+const TRAIN = {
+  am: "I work out in the morning. Put a light meal or snack before training, and protein in the meal after.",
+  pm: "I work out in the evening. Put a meal 1 to 2 hours before training, and protein in the meal after.",
+  no: "I am not working out yet. Spread protein evenly across the day."
+};
+const BUDGET = { low: "low budget, foods from a normal local grocery store", mid: "medium budget", any: "no budget limit" };
+const clean = s => s.replace(/\s+/g, " ").trim();
+
+function dietUpdate() {
+  const goal = pick("goal");
+
+  const kcal = num("kcal");
+  const ok = kcal >= 1000 && kcal <= 5000;
+  $("copy").disabled = !ok;
+  if (!ok) { $("prompt").value = "Enter your calories per day above to build your prompt."; return; }
+
+  const kg = num("dweight"), hasKg = kg >= 30 && kg <= 250;
+  const protein = hasKg ? `at least ${Math.round(kg * 1.8 / 5) * 5} g a day` : "1.6 to 2 g per kg of my body weight";
+  const oil = pick("oil"), like = clean($("like").value), avoid = clean($("avoid").value);
+
+  const lines = [
+    "Build me ONE fixed 1-day diet plan that I will repeat every day.",
+    "",
+    hasKg ? `My weight: ${kg} kg.` : null,
+    `Goal: ${GOAL[goal]}.`,
+    `Daily target: ${fmt(kcal)} kcal. Stay within 50 kcal of this.`,
+    `Protein: ${protein}.`,
+    `Food type: ${FOOD[pick("food")]}.`,
+    `Meals: ${pick("meals")} meals a day.`,
+    `Food style: ${$("cuisine").value}.`,
+    `Training: ${TRAIN[pick("train")]}`,
+    `Budget: ${BUDGET[pick("budget")]}.`,
+    like ? `Include if possible: ${like}.` : null,
+    avoid ? `Do not include: ${avoid}.` : null,
+    "",
+    "Rules:",
+    "1. Use simple home-cooked foods I can make every day. No supplements needed.",
+    "2. Give exact amounts in grams (say raw or cooked weight) or easy units like 1 cup or 2 eggs.",
+    `3. Total cooking oil for the whole day is ${oil} level teaspoons. Show how many level teaspoons go into each meal, and count the oil in the calories.`,
+    "4. For each meal, show calories, protein, carbs and fat. Then show the total for the day.",
+    "5. For the main carb in each meal, give 1 equal-calorie swap with the exact amount (for example, rice to chapati).",
+    "6. Add a short note on how to fit in one cheat meal a week. Go back to the plan at the next meal, with no starving or skipping meals.",
+    "7. End with a short weekly grocery list for this plan.",
+    "",
+    "Keep it simple, in a clean table. After the plan, remember it. I will come back to this same chat to ask for food swaps, eating out and travel days."
+  ];
+  $("prompt").value = lines.filter(l => l !== null).join("\n");
+}
+
+
+$("copy").addEventListener("click", async () => {
+  const text = $("prompt").value;
+  let done = false;
+  try { await navigator.clipboard.writeText(text); done = true; } catch (e) {}
+  if (!done) {                                   // older phones
+    const t = $("prompt"); t.removeAttribute("readonly"); t.select(); t.setSelectionRange(0, text.length);
+    try { done = document.execCommand("copy"); } catch (e) {}
+    t.setAttribute("readonly", ""); window.getSelection().removeAllRanges();
+  }
+  $("copy").textContent = done ? "Copied. Now paste it into an AI below" : "Could not copy. Press and hold the text to copy it";
+  setTimeout(() => { $("copy").textContent = "Copy prompt"; }, 3000);
+});
+
 /* remember inputs on this phone only (optional; page works without it) */
 function save() {
   try {
-    const d = { sex: sex() };
+    const d = {};
     FIELDS.forEach(f => d[f] = $(f).value);
+    RADIOS.forEach(r => d[r] = pick(r));
     localStorage.setItem("uf-stats", JSON.stringify(d));
   } catch (e) {}
 }
@@ -308,7 +511,7 @@ function load() {
     const d = JSON.parse(localStorage.getItem("uf-stats") || "null");
     if (!d) return;
     FIELDS.forEach(f => { if (d[f] != null) $(f).value = d[f]; });
-    if (d.sex) $("sex-" + d.sex).checked = true;
+    RADIOS.forEach(r => { const el = d[r] != null && $(`${r}-${d[r]}`); if (el) el.checked = true; });
   } catch (e) {}
 }
 
@@ -331,8 +534,10 @@ const start = want && document.querySelector('[role="tab"]#tab-' + want.replace(
 if (start) showTab(start);
 
 load();
-document.querySelectorAll("input, select").forEach(el => el.addEventListener("input", update));
+document.querySelectorAll("#panel-stats input, #panel-stats select").forEach(el => el.addEventListener("input", update));
+document.querySelectorAll("#panel-diet input, #panel-diet select").forEach(el => el.addEventListener("input", () => { dietUpdate(); save(); }));
 update();
+dietUpdate();
 </script>
 </body>
 </html>
