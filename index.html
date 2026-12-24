@@ -6,7 +6,7 @@
 <title>Uncomplicating Fitness</title>
 <link rel="icon" href="/pravindumpshere/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/pravindumpshere/apple-touch-icon.png">
-<meta name="description" content="Free, simple tools to find your calories, body fat, diet plan and workout split. No login, no app.">
+<meta name="description" content="Free, simple tools to find your calories and body fat. No login, no app.">
 <meta property="og:title" content="Uncomplicating Fitness">
 <meta property="og:description" content="Find your maintenance calories, fat loss and lean bulk range, and body fat % in 1 minute.">
 <meta property="og:type" content="website">
@@ -96,13 +96,6 @@
     background: var(--field); color: var(--text); text-decoration: none; font-weight: 600; font-size: 15px;
   }
   .steps { margin: 0 0 4px; padding-left: 20px; color: var(--muted); font-size: 14px; }
-  .wdays { display: grid; gap: 10px; }
-  .wday { border-radius: 12px; padding: 12px 14px; background: var(--field); }
-  .wday h3 { font-size: 15px; margin: 0 0 6px; }
-  .wday h3 span { color: var(--muted); font-weight: 600; }
-  .wday ol { margin: 0; padding-left: 20px; font-size: 15px; }
-  .wday li { padding: 2px 0; }
-  .wday li b { font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
   .disclaimer { font-size: 13px; color: var(--muted); }
   footer { text-align: center; color: var(--muted); font-size: 14px; margin-top: 24px; }
   footer a { color: var(--text); font-weight: 600; }
@@ -119,7 +112,6 @@
   <nav role="tablist" aria-label="Tools">
     <button role="tab" id="tab-stats" aria-controls="panel-stats" aria-selected="true">Body Stats</button>
     <button role="tab" id="tab-diet" aria-controls="panel-diet" aria-selected="false">Diet Plan</button>
-    <button role="tab" id="tab-workout" aria-controls="panel-workout" aria-selected="false">Workout</button>
   </nav>
 
   <main>
@@ -359,70 +351,6 @@
 
       <p class="disclaimer">This builds a prompt for a general healthy-eating plan, not medical advice. If you have diabetes, kidney problems, are pregnant or have any medical condition, check with a doctor first.</p>
     </section>
-
-    <section id="panel-workout" role="tabpanel" aria-labelledby="tab-workout" hidden>
-
-      <div class="card">
-        <h2>Your split, built around your week</h2>
-        <p class="hint">Don't copy someone else's 6-day plan. Answer 3 questions and get a plan you can actually stick to.</p>
-        <div class="grid">
-          <div class="full">
-            <label>Days you can really train each week</label>
-            <div class="seg" role="radiogroup" aria-label="Days per week">
-              <input type="radio" name="wdays" id="wdays-2" value="2"><label for="wdays-2">2</label>
-              <input type="radio" name="wdays" id="wdays-3" value="3" checked><label for="wdays-3">3</label>
-              <input type="radio" name="wdays" id="wdays-4" value="4"><label for="wdays-4">4</label>
-              <input type="radio" name="wdays" id="wdays-5" value="5"><label for="wdays-5">5</label>
-              <input type="radio" name="wdays" id="wdays-6" value="6"><label for="wdays-6">6</label>
-            </div>
-            <div class="hint" style="margin:6px 0 0">Pick the number you can do on a busy week, not your best week.</div>
-          </div>
-          <div class="full">
-            <label>Minutes per session</label>
-            <div class="seg" role="radiogroup" aria-label="Minutes per session">
-              <input type="radio" name="wmin" id="wmin-30" value="30"><label for="wmin-30">30</label>
-              <input type="radio" name="wmin" id="wmin-45" value="45" checked><label for="wmin-45">45</label>
-              <input type="radio" name="wmin" id="wmin-60" value="60"><label for="wmin-60">60</label>
-            </div>
-          </div>
-          <div class="full">
-            <label>Where do you train?</label>
-            <div class="seg" role="radiogroup" aria-label="Where you train">
-              <input type="radio" name="wplace" id="wplace-body" value="body" checked><label for="wplace-body">Home</label>
-              <input type="radio" name="wplace" id="wplace-db" value="db"><label for="wplace-db">Home + DBs</label>
-              <input type="radio" name="wplace" id="wplace-gym" value="gym"><label for="wplace-gym">Gym</label>
-            </div>
-            <div class="hint" style="margin:6px 0 0">Home = no equipment. DBs = a pair of dumbbells.</div>
-          </div>
-          <div class="full">
-            <label>Do you have a pull-up bar?</label>
-            <div class="seg" role="radiogroup" aria-label="Pull-up bar">
-              <input type="radio" name="wbar" id="wbar-yes" value="yes"><label for="wbar-yes">Yes</label>
-              <input type="radio" name="wbar" id="wbar-no" value="no" checked><label for="wbar-no">No</label>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="card">
-        <h2 id="w-title"></h2>
-        <p class="hint" id="w-why"></p>
-        <div id="w-days" class="wdays"></div>
-        <button class="btn" id="wcopy" type="button">Copy my plan</button>
-        <details open>
-          <summary>How to run it</summary>
-          <ul>
-            <li><b>Warm up 5 minutes:</b> brisk walk or skipping, then 1 light set of the first exercise.</li>
-            <li><b>3 sets</b> of each exercise. Rest 60 to 90 seconds between sets.</li>
-            <li>Stop each set when you have <b>1 or 2 good reps left</b>. Not to failure.</li>
-            <li><b>Every week, add 1 rep or a little weight.</b> When you hit the top of the rep range on all 3 sets, make it harder.</li>
-            <li>Missed a day? Just do the next workout. Don't try to make it up.</li>
-          </ul>
-        </details>
-      </div>
-
-      <p class="disclaimer">A general plan for healthy adults, not medical advice. If you have an injury, pain or a medical condition, check with a doctor or physio first.</p>
-    </section>
   </main>
 
   <footer>
@@ -457,7 +385,7 @@ const fmt = x => x.toLocaleString("en-IN");
 /* ---- page ---- */
 const $ = id => document.getElementById(id);
 const FIELDS = ["age", "weight", "height", "activity", "neck", "waist", "hip", "kcal", "dweight", "cuisine", "like", "avoid"];
-const RADIOS = ["sex", "goal", "food", "meals", "oil", "train", "budget", "wdays", "wmin", "wplace", "wbar"];
+const RADIOS = ["sex", "goal", "food", "meals", "oil", "train", "budget"];
 const num = id => { const v = parseFloat($(id).value); return isFinite(v) ? v : NaN; };
 const pick = name => document.querySelector(`input[name="${name}"]:checked`).value;
 const sex = () => pick("sex");
@@ -555,103 +483,16 @@ function dietUpdate() {
   $("prompt").value = lines.filter(l => l !== null).join("\n");
 }
 
-/* ---- Workout tab ---- */
-/* each slot: name and reps for [home, home + dumbbells, gym] */
-const EX = {
-  squat: [["Bodyweight squats", "15–20"], ["Goblet squats", "8–12"], ["Squats or leg press", "8–12"]],
-  hinge: [["Single-leg glute bridges", "10–15 each"], ["Dumbbell Romanian deadlifts", "8–12"], ["Romanian deadlifts", "8–12"]],
-  lunge: [["Reverse lunges", "10–12 each"], ["Dumbbell split squats", "8–12 each"], ["Walking lunges", "10–12 each"]],
-  hpush: [["Push-ups (on knees or a table if needed)", "6–15"], ["Dumbbell floor press", "8–12"], ["Bench press", "8–12"]],
-  ipush: [["Decline push-ups (feet on a step)", "6–12"], ["Push-ups", "8–15"], ["Incline dumbbell press", "8–12"]],
-  vpush: [["Pike push-ups", "6–12"], ["Dumbbell shoulder press", "8–12"], ["Shoulder press", "8–12"]],
-  hpull: [["Table rows (under a sturdy table)", "8–12"], ["One-arm dumbbell rows", "10–12 each"], ["Seated cable rows", "10–12"]],
-  vpull: [["Superman pulls (lying face down)", "10–15"], ["Bent-over dumbbell rows", "10–12"], ["Lat pulldown", "8–12"]],
-  rear:  [["Prone Y-T raises (lying face down)", "10–12"], ["Rear delt flys", "12–15"], ["Face pulls", "12–15"]],
-  side:  [["Plank shoulder taps", "10–15 each"], ["Lateral raises", "12–15"], ["Lateral raises", "12–15"]],
-  bi:    [["Towel curls (foot holds the towel)", "10–15"], ["Dumbbell curls", "10–12"], ["Dumbbell curls", "10–12"]],
-  tri:   [["Chair dips", "8–15"], ["Overhead dumbbell triceps extension", "10–12"], ["Cable triceps pushdowns", "10–12"]],
-  calf:  [["Calf raises on a step", "15–20"], ["Calf raises on a step", "15–20"], ["Calf raises", "12–15"]],
-  core:  [["Plank", "30–45 s"], ["Plank", "30–45 s"], ["Plank", "30–45 s"]],
-  core2: [["Dead bugs", "8–10 each side"], ["Dead bugs", "8–10 each side"], ["Dead bugs", "8–10 each side"]]
-};
-const BAR = { vpull: ["Pull-ups (or slow negatives)", "3–8"], bi: ["Chin-ups (palms facing you)", "3–8"] };
-/* the first N slots are used (N = 4, 5 or 6 by minutes), so every day covers the basics first */
-const DAY = {
-  fa: ["Full body A", ["squat", "hpush", "hpull", "core", "hinge", "vpush"]],
-  fb: ["Full body B", ["hinge", "vpush", "vpull", "core2", "lunge", "calf"]],
-  fc: ["Full body C", ["lunge", "hpush", "vpull", "core", "squat", "tri"]],
-  ua: ["Upper body A", ["hpush", "hpull", "vpush", "vpull", "bi", "tri"]],
-  la: ["Lower body A", ["squat", "hinge", "core", "calf", "lunge", "core2"]],
-  ub: ["Upper body B", ["vpush", "vpull", "ipush", "hpull", "side", "bi"]],
-  lb: ["Lower body B", ["hinge", "lunge", "core2", "squat", "calf", "core"]],
-  push: ["Push (chest, shoulders, triceps)", ["hpush", "vpush", "ipush", "tri", "side", "core"]],
-  pull: ["Pull (back, biceps)", ["vpull", "hpull", "bi", "rear", "hinge", "core2"]],
-  legs: ["Legs and core", ["squat", "hinge", "lunge", "core", "calf", "core2"]]
-};
-const SPLIT = {
-  2: { days: ["Mon", "Thu"], plan: ["fa", "fb"], title: "Full body, 2 days a week",
-       why: "With 2 days, train your whole body every time. Each muscle gets worked twice a week." },
-  3: { days: ["Mon", "Wed", "Fri"], plan: ["fa", "fb", "fc"], title: "Full body, 3 days a week",
-       why: "With 3 days, train your whole body every time. Each muscle gets worked 3 times a week." },
-  4: { days: ["Mon", "Tue", "Thu", "Fri"], plan: ["ua", "la", "ub", "lb"], title: "Upper / lower, 4 days a week",
-       why: "Upper body, then lower body. Each muscle gets worked twice a week." },
-  5: { days: ["Mon", "Tue", "Wed", "Fri", "Sat"], plan: ["push", "pull", "legs", "ua", "la"], title: "Push / pull / legs + upper / lower, 5 days",
-       why: "Push, pull, legs, then upper and lower. Each muscle gets worked twice a week." },
-  6: { days: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], plan: ["push", "pull", "legs", "push", "pull", "legs"], title: "Push / pull / legs, twice a week",
-       why: "Push, pull, legs, then repeat. Each muscle gets worked twice a week." }
-};
-const PLACE = { body: 0, db: 1, gym: 2 };
-const PLACE_NAME = { body: "home", db: "home with dumbbells", gym: "gym" };
-let workoutText = "";
-
-function workoutUpdate() {
-  const n = +pick("wdays"), min = +pick("wmin"), place = pick("wplace");
-  const bar = place !== "gym" && pick("wbar") === "yes";
-  const p = PLACE[place], count = min <= 30 ? 4 : min <= 45 ? 5 : 6;
-  const split = SPLIT[n];
-  $("wbar-yes").closest(".full").hidden = place === "gym";
-  $("w-title").textContent = split.title;
-  $("w-why").textContent = `${split.why} Rest on the other days. A walk is fine.`;
-
-  const txt = [`My workout split: ${n} days a week, ${min} min, ${PLACE_NAME[place]}`, ""];
-  const html = split.plan.map((key, i) => {
-    const [name, slots] = DAY[key];
-    const used = slots.slice(0, count);
-    const order = used.filter(s => !s.startsWith("core")).concat(used.filter(s => s.startsWith("core")));
-    const rows = order.map(s => (bar && BAR[s]) ? BAR[s] : EX[s][p]);
-    txt.push(`${split.days[i]}: ${name}`);
-    rows.forEach(([ex, reps]) => txt.push(`- ${ex}: 3 x ${reps}`));
-    txt.push("");
-    return `<div class="wday"><h3>${split.days[i]} <span>· ${name}</span></h3><ol>` +
-      rows.map(([ex, reps]) => `<li>${ex} <b>3 × ${reps}</b></li>`).join("") + "</ol></div>";
-  });
-  $("w-days").innerHTML = html.join("");
-  txt.push("3 sets each, rest 60 to 90 s. Stop with 1 or 2 good reps left.",
-           "Every week, add 1 rep or a little weight.", "",
-           "Made with the free tool from @pravindumpshere");
-  workoutText = txt.join("\n");
-}
-
-async function copyText(text, fallbackEl) {
-  try { await navigator.clipboard.writeText(text); return true; } catch (e) {}
-  const t = fallbackEl || document.createElement("textarea");   // older phones
-  if (!fallbackEl) { t.value = text; t.style.position = "fixed"; t.style.opacity = "0"; document.body.appendChild(t); }
-  t.removeAttribute("readonly"); t.select(); t.setSelectionRange(0, text.length);
-  let done = false;
-  try { done = document.execCommand("copy"); } catch (e) {}
-  if (fallbackEl) t.setAttribute("readonly", ""); else t.remove();
-  window.getSelection().removeAllRanges();
-  return done;
-}
-
-$("wcopy").addEventListener("click", async () => {
-  const done = await copyText(workoutText);
-  $("wcopy").textContent = done ? "Copied. Paste it in your notes" : "Could not copy. Take a screenshot instead";
-  setTimeout(() => { $("wcopy").textContent = "Copy my plan"; }, 3000);
-});
 
 $("copy").addEventListener("click", async () => {
-  const done = await copyText($("prompt").value, $("prompt"));
+  const text = $("prompt").value;
+  let done = false;
+  try { await navigator.clipboard.writeText(text); done = true; } catch (e) {}
+  if (!done) {                                   // older phones
+    const t = $("prompt"); t.removeAttribute("readonly"); t.select(); t.setSelectionRange(0, text.length);
+    try { done = document.execCommand("copy"); } catch (e) {}
+    t.setAttribute("readonly", ""); window.getSelection().removeAllRanges();
+  }
   $("copy").textContent = done ? "Copied. Now paste it into an AI below" : "Could not copy. Press and hold the text to copy it";
   setTimeout(() => { $("copy").textContent = "Copy prompt"; }, 3000);
 });
@@ -695,10 +536,8 @@ if (start) showTab(start);
 load();
 document.querySelectorAll("#panel-stats input, #panel-stats select").forEach(el => el.addEventListener("input", update));
 document.querySelectorAll("#panel-diet input, #panel-diet select").forEach(el => el.addEventListener("input", () => { dietUpdate(); save(); }));
-document.querySelectorAll("#panel-workout input").forEach(el => el.addEventListener("input", () => { workoutUpdate(); save(); }));
 update();
 dietUpdate();
-workoutUpdate();
 </script>
 </body>
 </html>
